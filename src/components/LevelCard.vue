@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue"
-const cur = computed(() => store.current)
+const cur = computed(() => cur)
 
 const diffPill = computed(() => {
   const d = cur.value?.difficulty
@@ -11,17 +11,17 @@ const diffPill = computed(() => {
 </script>
 
 <template>
-  <div class="bg-zinc-900/50 border border-zinc-800 rounded-2xl shadow-sm overflow-hidden">
+  <div v-if="cur" class="bg-zinc-900/50 border border-zinc-800 rounded-2xl shadow-sm overflow-hidden">
     <div class="p-6 border-b border-zinc-800">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div class="space-y-1">
           <div class="flex items-center gap-3">
-            <div class="text-xl font-bold">Level {{ store.current.level }}</div>
+            <div class="text-xl font-bold">Level {{ cur.level }}</div>
             <div
               class="text-xs font-semibold px-2.5 py-1 rounded-full border"
               :class="diffPill"
             >
-              {{ store.current.difficulty }} • Hardcore
+              {{ cur.difficulty }} • Hardcore
             </div>
           </div>
           <div class="text-sm text-zinc-400">
@@ -32,10 +32,10 @@ const diffPill = computed(() => {
         <div class="text-sm text-zinc-300">
           <div class="font-semibold text-zinc-200">Base totals (no items)</div>
           <div class="text-zinc-400">
-            STR {{ store.current.baseTotals.str }} •
-            DEX {{ store.current.baseTotals.dex }} •
-            VIT {{ store.current.baseTotals.vit }} •
-            ENE {{ store.current.baseTotals.ene }}
+            STR {{ cur.baseTotals.str }} •
+            DEX {{ cur.baseTotals.dex }} •
+            VIT {{ cur.baseTotals.vit }} •
+            ENE {{ cur.baseTotals.ene }}
           </div>
         </div>
       </div>
@@ -47,24 +47,24 @@ const diffPill = computed(() => {
         <div class="rounded-xl border border-zinc-800 bg-zinc-950/40 p-4">
           <h2 class="text-sm font-semibold text-zinc-200">Skills (spend this level)</h2>
           <ul class="mt-2 list-disc ml-5 text-zinc-300">
-            <li v-for="s in store.current.skills" :key="s">{{ s }}</li>
+            <li v-for="s in cur.skills" :key="s">{{ s }}</li>
           </ul>
         </div>
 
         <div class="rounded-xl border border-zinc-800 bg-zinc-950/40 p-4">
           <h2 class="text-sm font-semibold text-zinc-200">Stats (spend this level)</h2>
           <ul class="mt-2 list-disc ml-5 text-zinc-300">
-            <li v-if="store.current.stats.str">+{{ store.current.stats.str }} Strength</li>
-            <li v-if="store.current.stats.dex">+{{ store.current.stats.dex }} Dexterity</li>
-            <li v-if="store.current.stats.vit">+{{ store.current.stats.vit }} Vitality</li>
-            <li v-if="store.current.stats.ene">+{{ store.current.stats.ene }} Energy</li>
-            <li v-if="Object.keys(store.current.stats).length === 0">No stat spend noted</li>
+            <li v-if="cur.stats.str">+{{ cur.stats.str }} Strength</li>
+            <li v-if="cur.stats.dex">+{{ cur.stats.dex }} Dexterity</li>
+            <li v-if="cur.stats.vit">+{{ cur.stats.vit }} Vitality</li>
+            <li v-if="cur.stats.ene">+{{ cur.stats.ene }} Energy</li>
+            <li v-if="Object.keys(cur.stats).length === 0">No stat spend noted</li>
           </ul>
         </div>
 
         <div class="rounded-xl border border-zinc-800 bg-zinc-950/40 p-4">
           <h2 class="text-sm font-semibold text-zinc-200">Merc</h2>
-          <div class="mt-2 text-zinc-300">{{ store.current.merc ?? "None yet" }}</div>
+          <div class="mt-2 text-zinc-300">{{ cur.merc ?? "None yet" }}</div>
         </div>
       </section>
 
@@ -73,21 +73,21 @@ const diffPill = computed(() => {
         <div class="rounded-xl border border-zinc-800 bg-zinc-950/40 p-4">
           <h2 class="text-sm font-semibold text-zinc-200">Gear Now</h2>
           <ul class="mt-2 list-disc ml-5 text-zinc-300">
-            <li v-for="g in store.current.gearNow" :key="g">{{ g }}</li>
+            <li v-for="g in cur.gearNow" :key="g">{{ g }}</li>
           </ul>
         </div>
 
         <div class="rounded-xl border border-zinc-800 bg-zinc-950/40 p-4">
           <h2 class="text-sm font-semibold text-zinc-200">Gear Next</h2>
           <ul class="mt-2 list-disc ml-5 text-zinc-300">
-            <li v-for="g in store.current.gearNext" :key="g">{{ g }}</li>
+            <li v-for="g in cur.gearNext" :key="g">{{ g }}</li>
           </ul>
         </div>
 
         <div class="rounded-xl border border-zinc-800 bg-zinc-950/40 p-4">
           <h2 class="text-sm font-semibold text-zinc-200">Where to farm</h2>
           <ul class="mt-2 list-disc ml-5 text-zinc-300">
-            <li v-for="f in store.current.farm" :key="f">{{ f }}</li>
+            <li v-for="f in cur.farm" :key="f">{{ f }}</li>
           </ul>
         </div>
 
@@ -98,7 +98,7 @@ const diffPill = computed(() => {
   </div>
   <div class="panel-b">
     <ul class="list">
-      <li v-for="q in store.current.quests" :key="q">
+      <li v-for="q in cur.quests" :key="q">
         <span class="dot"></span>
         <span>{{ q }}</span>
       </li>
@@ -113,7 +113,7 @@ const diffPill = computed(() => {
   </div>
   <div class="panel-b">
     <ul class="list">
-      <li v-for="r in store.current.runewords" :key="r">
+      <li v-for="r in cur.runewords" :key="r">
         <span class="dot"></span>
         <span>{{ r }}</span>
       </li>
@@ -130,7 +130,7 @@ const diffPill = computed(() => {
             <div class="text-xs text-rose-300/80">If it feels sketchy, bail.</div>
           </div>
           <ul class="mt-2 list-disc ml-5 text-rose-100/90">
-            <li v-for="n in store.current.notes" :key="n">{{ n }}</li>
+            <li v-for="n in cur.notes" :key="n">{{ n }}</li>
           </ul>
         </div>
       </section>
