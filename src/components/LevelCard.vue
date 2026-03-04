@@ -1,11 +1,9 @@
 <script setup lang="ts">
 import { computed } from "vue"
-import { useBuildStore } from "@/stores/buildStore"
-
-const store = useBuildStore()
+const cur = computed(() => store.current)
 
 const diffPill = computed(() => {
-  const d = store.current.difficulty
+  const d = cur.value?.difficulty
   if (d === "Normal") return "bg-emerald-900/40 text-emerald-300 border-emerald-700"
   if (d === "Nightmare") return "bg-amber-900/40 text-amber-300 border-amber-700"
   return "bg-rose-900/40 text-rose-300 border-rose-700"
