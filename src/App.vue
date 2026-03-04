@@ -1,30 +1,32 @@
 <script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue'
+import LevelPicker from "@/components/LevelPicker.vue"
+import LevelCard from "@/components/LevelCard.vue"
 </script>
 
 <template>
-  <div>
-    <a href="https://vite.dev" target="_blank">
-      <img src="/vite.svg" class="logo" alt="Vite logo" />
-    </a>
-    <a href="https://vuejs.org/" target="_blank">
-      <img src="./assets/vue.svg" class="logo vue" alt="Vue logo" />
-    </a>
-  </div>
-  <HelloWorld msg="Vite + Vue" />
-</template>
+  <div class="min-h-screen bg-zinc-950 text-zinc-100">
+    <main class="max-w-5xl mx-auto px-4 py-8 space-y-6">
+      <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <div class="text-xs uppercase tracking-widest text-zinc-400">D2R Hardcore Planner</div>
+          <h1 class="text-2xl md:text-3xl font-extrabold leading-tight">
+            IK Maul Werewolf Druid
+          </h1>
+          <div class="text-sm text-zinc-400">
+            Step-by-step leveling, gear, merc, and farm route.
+          </div>
+        </div>
 
-<style scoped>
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.vue:hover {
-  filter: drop-shadow(0 0 2em #42b883aa);
-}
-</style>
+        <div class="flex items-center gap-3">
+          <div class="hidden md:block h-10 w-px bg-zinc-800"></div>
+          <LevelPicker />
+        </div>
+      </header>
+
+      <LevelCard />
+      <footer class="pt-2 text-xs text-zinc-500">
+        Hardcore rule: if it feels sketchy, it is sketchy. Leave and farm.
+      </footer>
+    </main>
+  </div>
+</template>
