@@ -1,7 +1,11 @@
 <script setup lang="ts">
 import { computed } from "vue"
-const cur = computed(() => cur)
+import { useBuildStore } from "@/stores/buildStore"
+import type { BuildLevel } from "@/types/build"
 
+const store = useBuildStore()
+
+const cur = computed<BuildLevel | undefined>(() => store.current)
 const diffPill = computed(() => {
   const d = cur.value?.difficulty
   if (d === "Normal") return "bg-emerald-900/40 text-emerald-300 border-emerald-700"
